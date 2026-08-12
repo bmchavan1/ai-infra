@@ -3,8 +3,8 @@ data "aws_vpc" "default" {
 }
 
 resource "aws_security_group" "main" {
-  name        = "gitops-final-sg"
-  description = "Security group for gitops-final"
+  name        = "dev-isolation-sg"
+  description = "Security group for dev-isolation"
   vpc_id      = data.aws_vpc.default.id
 
   ingress {
@@ -29,7 +29,10 @@ resource "aws_security_group" "main" {
   }
 
   tags = {
-    Name = "gitops-final-sg"
+    Name = "dev-isolation-sg"
+    Portfolio = "C&CA"
+    Environment = "dev"
+    ManagedBy = "ai-platform-agentic"
   }
 }
 
@@ -39,7 +42,10 @@ resource "aws_instance" "main" {
   vpc_security_group_ids = [aws_security_group.main.id]
 
   tags = {
-    Name = "gitops-final"
+    Name = "dev-isolation"
+    Portfolio = "C&CA"
+    Environment = "dev"
+    ManagedBy = "ai-platform-agentic"
   }
 }
 
