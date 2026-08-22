@@ -57,6 +57,7 @@ jobs:
 
       - name: Terraform Plan
         run: terraform plan -out=tfplan -no-color
+        working-directory: terraform
 
       - name: Terraform Apply
         if: github.event.inputs.action == 'apply'
@@ -71,3 +72,4 @@ jobs:
             echo "No changes to apply"; exit 0
           fi
           terraform apply -input=false tfplan
+        working-directory: terraform
