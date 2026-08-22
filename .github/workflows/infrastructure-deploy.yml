@@ -15,6 +15,15 @@ on:
       approval_id:
         description: 'Platform approval ID'
         required: false
+      resource_name:
+        description: 'Resource name (platform bookkeeping)'
+        required: false
+      resource_type:
+        description: 'Resource type (platform bookkeeping)'
+        required: false
+      outputs:
+        description: 'Outputs JSON (platform bookkeeping)'
+        required: false
 
 env:
   AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
