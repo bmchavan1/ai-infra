@@ -51,9 +51,11 @@ jobs:
             -backend-config="region=${{ env.AWS_REGION }}" \
             -backend-config="dynamodb_table=ai-platform-tfstate-lock" \
             -backend-config="encrypt=true"
+        working-directory: terraform
 
       - name: Terraform Validate
         run: terraform validate
+        working-directory: terraform
 
       - name: Terraform Plan
         run: terraform plan -out=tfplan -no-color
