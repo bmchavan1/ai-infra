@@ -64,14 +64,15 @@ jobs:
       - name: Terraform Apply
         if: github.event.inputs.action == 'apply'
         run: |
-          set +e
-          terraform plan -out=tfplan -no-color -input=false -detailed-exitcode
-          code=$?
-          if [ $code -ne 0 ] && [ $code -ne 2 ]; then
-            echo "Terraform plan failed"; exit 1
+          terraform plan -out=tfplan -no-color -input=false
+          if [ ! -f tfplan ]; then
+            echo "No plan file produced"; exit 1
           fi
-          if [ $code -eq 0 ] || [ ! -f tfplan ]; then
-            echo "No changes to apply"; exit 0
+          CHANGES=$(terraform show -json tfplan | jq '[.resource_changes[]? | select(.change.actions[0] != "no-op")] | length')
+          echo "Resource changes detected: $CHANGES"
+          if [ "$CHANGES" -eq 0 ]; then
+            echo "No changes to apply"
+          else
+            terraform apply -input=false tfplan
           fi
-          terraform apply -input=false tfplan
         working-directory: terraform
